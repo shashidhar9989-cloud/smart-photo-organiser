@@ -18,12 +18,13 @@
       <div class="side-label">LIBRARY</div>
       <nav class="nav-list" aria-label="Main navigation">
         <button class="nav-item active" data-view="all"><span>▦</span> All photos <em id="nav-all">0</em></button>
+        <button class="nav-item" data-view="storage"><span>▤</span> Storage devices <em id="nav-drives">0</em></button>
         <button class="nav-item" data-view="folders"><span>▣</span> Folders</button>
         <button class="nav-item" data-view="duplicates"><span>⧉</span> Exact duplicates <em id="nav-duplicates">0</em></button>
       </nav>
       <div class="side-label tools-label">TOOLS</div>
       <div class="side-note"><span class="live-dot"></span><div><b>Private by design</b><small>Photos are processed in this browser. Nothing is uploaded.</small></div></div>
-      <div class="sidebar-bottom"><span class="drive-icon">▤</span><div><b>Local library</b><small id="db-status">Browser catalogue ready</small></div></div>
+      <div class="sidebar-bottom"><span class="drive-icon">▤</span><div><b>Local catalogue</b><small id="db-status">Browser catalogue ready</small></div></div>
     </aside>
 
     <main class="main">
@@ -40,7 +41,7 @@
       </header>
 
       <section class="welcome-strip">
-        <div><span class="eyebrow">STAGE 2 · PHOTO LIBRARY</span><h2>Your memories, organised beautifully.</h2><p>Select a folder on your Mac or a pen drive. We’ll build a local catalogue and never alter your originals.</p></div>
+        <div><span class="eyebrow">STAGE 3 · MULTIPLE STORAGE</span><h2>Your memories, organised beautifully.</h2><p>Register each storage device separately, then scan its photo folder. This browser catalogue stays on this Mac; original files are never changed.</p></div>
         <div class="strip-art" aria-hidden="true"><span>✦</span><span>▧</span><span>◌</span></div>
       </section>
 
@@ -66,6 +67,12 @@
         <small>Supported: JPEG, PNG, GIF, WebP, HEIC/HEIF where the browser can decode them, and other browser-readable image formats.</small>
       </section>
 
+      <section id="storage-view" class="storage-view" hidden>
+        <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTED COLLECTIONS</span><h2>Storage devices</h2></div><button class="primary-button" id="add-storage-button">＋ Add storage</button></div>
+        <div class="storage-notice"><b>Browser access limitation</b><p>Safari asks you to choose a folder each time. This stage remembers the device label and local catalogue, not permanent USB access. It does not write to the drive. Native Mac/iPhone support is required for reliable drive detection and writing.</p></div>
+        <div id="storage-list" class="storage-list"></div>
+      </section>
+
       <section id="folder-view" class="folder-view" hidden>
         <div class="section-heading"><div><span class="eyebrow">SCAN SOURCES</span><h2>Scanned folders</h2></div><p>Folder names and file paths are kept in your local catalogue.</p></div>
         <div id="folder-list" class="folder-list"></div>
@@ -81,7 +88,7 @@
         <div id="photo-grid" class="photo-grid"></div>
       </section>
 
-      <footer class="footer"><span>Smart Photo Organiser · Stage 2</span><span>Original files are never moved, renamed or deleted.</span></footer>
+      <footer class="footer"><span>Smart Photo Organiser · Stage 3</span><span>Local catalogue only · Original files are never changed.</span></footer>
     </main>
   </div>
 

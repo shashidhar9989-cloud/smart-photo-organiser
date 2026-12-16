@@ -1,7 +1,7 @@
 {
   "name": "Smart Photo Organiser",
   "short_name": "Photo Organiser",
-  "description": "A private, local-first photo organiser.",
+  "description": "A private, local-first photo organiser with multiple storage catalogues.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

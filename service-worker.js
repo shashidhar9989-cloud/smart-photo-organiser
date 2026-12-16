@@ -1,4 +1,4 @@
-const CACHE = "spo-stage2-v1";
+const CACHE = "spo-stage3-v1";
 const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)));
