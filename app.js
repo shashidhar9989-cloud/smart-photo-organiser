@@ -175,7 +175,6 @@
   function renderPhotos() {
     revokeThumbUrls();
     const list = visibleRecords();
-    $("photo-count").textContent = String(records.length);
     $("nav-all").textContent = String(records.length);
     $("nav-duplicates").textContent = String(duplicates().reduce((n,g) => n + g.length, 0));
     $("result-count").textContent = `${list.length} photo${list.length === 1 ? "" : "s"}`;
