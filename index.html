@@ -3,44 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#101827">
   <meta name="description" content="A private, local-first photo organiser.">
   <title>Smart Photo Organiser</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark">S</div><div><strong>Smart Photo Organiser</strong><small>Private photo library</small></div></div>
-    <span class="privacy"><span class="dot"></span> Local-first</span>
-  </header>
-  <main>
-    <section class="welcome">
-      <p class="eyebrow">YOUR PHOTOS, YOUR DEVICES</p>
-      <h1>A calmer way to organise<br class="desktop"> your photo collection.</h1>
-      <p class="intro">A private workspace for browsing, grouping and finding your photos. Your originals stay where you keep them.</p>
-      <div class="actions">
-        <label class="primary-btn" for="photo-picker">Choose photos to preview</label>
-        <input id="photo-picker" type="file" accept="image/*" multiple hidden>
-        <button class="secondary-btn" id="install-help" type="button">Install app</button>
-      </div>
-      <p class="hint" id="status" aria-live="polite">No photos are uploaded. Selected images are previewed in this browser session.</p>
-    </section>
-    <section class="stats" aria-label="Library overview">
-      <article><span class="stat-icon">▦</span><strong id="photo-count">0</strong><small>Selected photos</small></article>
-      <article><span class="stat-icon">◎</span><strong>Not started</strong><small>People recognition</small></article>
-      <article><span class="stat-icon">⌁</span><strong>Device only</strong><small>Storage mode</small></article>
-    </section>
-    <section class="library">
-      <div class="section-heading"><div><p class="eyebrow">LIBRARY PREVIEW</p><h2>Your selected photos</h2></div><button class="text-btn" id="clear-photos" type="button">Clear preview</button></div>
-      <div id="gallery" class="gallery"><div class="empty"><div class="empty-icon">▧</div><strong>Your gallery is ready</strong><span>Choose a few photos to preview them here.</span></div></div>
-    </section>
-    <section class="notice">
-      <strong>Privacy by design</strong>
-      <p>This starter version does not upload selected images, run face recognition, or connect to a server. The secure Mac-to-iPhone Wi-Fi library service will be added in a later stage.</p>
-    </section>
-  </main>
-  <footer>Smart Photo Organiser · Stage 1 foundation</footer>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Smart Photo Organiser home">
+        <span class="brand-mark">S</span><span class="brand-copy"><b>Smart Photo</b><small>Organiser</small></span>
+      </a>
+      <div class="side-label">LIBRARY</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="all"><span>▦</span> All photos <em id="nav-all">0</em></button>
+        <button class="nav-item" data-view="folders"><span>▣</span> Folders</button>
+        <button class="nav-item" data-view="duplicates"><span>⧉</span> Exact duplicates <em id="nav-duplicates">0</em></button>
+      </nav>
+      <div class="side-label tools-label">TOOLS</div>
+      <div class="side-note"><span class="live-dot"></span><div><b>Private by design</b><small>Photos are processed in this browser. Nothing is uploaded.</small></div></div>
+      <div class="sidebar-bottom"><span class="drive-icon">▤</span><div><b>Local library</b><small id="db-status">Browser catalogue ready</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="top-title"><span class="eyebrow">YOUR PERSONAL LIBRARY</span><h1 id="page-title">All photos</h1></div>
+        <div class="top-actions">
+          <button class="icon-button" id="theme-toggle" title="Toggle appearance" aria-label="Toggle appearance">◐</button>
+          <button class="outline-button" id="rescan-button">↻ Rescan folder</button>
+          <label class="primary-button" for="folder-picker">＋ Add photo folder</label>
+          <input id="folder-picker" type="file" accept="image/*" webkitdirectory directory multiple hidden>
+          <input id="files-picker" type="file" accept="image/*" multiple hidden>
+        </div>
+      </header>
+
+      <section class="welcome-strip">
+        <div><span class="eyebrow">STAGE 2 · PHOTO LIBRARY</span><h2>Your memories, organised beautifully.</h2><p>Select a folder on your Mac or a pen drive. We’ll build a local catalogue and never alter your originals.</p></div>
+        <div class="strip-art" aria-hidden="true"><span>✦</span><span>▧</span><span>◌</span></div>
+      </section>
+
+      <section class="toolbar">
+        <div class="toolbar-left"><span class="result-count" id="result-count">0 photos</span><span class="privacy-chip"><i></i> On this device</span></div>
+        <div class="toolbar-right">
+          <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search names or folders…" autocomplete="off"></label>
+          <select id="sort-select" aria-label="Sort photos"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="largest">Largest first</option></select>
+        </div>
+      </section>
+
+      <section id="scan-panel" class="scan-panel" hidden>
+        <div class="scan-top"><div><span class="spinner"></span><b id="scan-title">Scanning selected folder…</b></div><span id="scan-progress-label">0%</span></div>
+        <div class="progress-track"><div id="scan-progress" class="progress-fill"></div></div>
+        <p id="scan-detail">Preparing local scan</p>
+      </section>
+
+      <section id="empty-state" class="empty-state">
+        <div class="empty-illustration"><span class="photo-stack">▧</span><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+        <h2>Your photo library starts here</h2>
+        <p>Choose a folder from your Mac or connected pen drive. We’ll find image files, create lightweight previews and identify exact duplicates.</p>
+        <div class="empty-actions"><label class="primary-button large" for="folder-picker">Choose a photo folder</label><label class="secondary-button large" for="files-picker">Choose individual photos</label></div>
+        <small>Supported: JPEG, PNG, GIF, WebP, HEIC/HEIF where the browser can decode them, and other browser-readable image formats.</small>
+      </section>
+
+      <section id="folder-view" class="folder-view" hidden>
+        <div class="section-heading"><div><span class="eyebrow">SCAN SOURCES</span><h2>Scanned folders</h2></div><p>Folder names and file paths are kept in your local catalogue.</p></div>
+        <div id="folder-list" class="folder-list"></div>
+      </section>
+
+      <section id="duplicate-view" class="duplicate-view" hidden>
+        <div class="section-heading"><div><span class="eyebrow">SPACE CLEANUP</span><h2>Exact duplicate groups</h2></div><p>Duplicates are detected by SHA-256 file hash. Nothing is deleted automatically.</p></div>
+        <div id="duplicate-list" class="duplicate-list"></div>
+      </section>
+
+      <section id="photo-view" class="photo-view">
+        <div class="section-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2 id="grid-heading">Recently added</h2></div><button class="text-button" id="clear-catalogue">Clear catalogue</button></div>
+        <div id="photo-grid" class="photo-grid"></div>
+      </section>
+
+      <footer class="footer"><span>Smart Photo Organiser · Stage 2</span><span>Original files are never moved, renamed or deleted.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="photo-dialog" class="photo-dialog">
+    <button class="dialog-close" id="dialog-close" aria-label="Close preview">×</button>
+    <img id="dialog-image" alt="Selected photo preview">
+    <div class="dialog-info"><b id="dialog-name"></b><span id="dialog-meta"></span><p id="dialog-path"></p></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./app.js"></script>
 </body>
 </html>
