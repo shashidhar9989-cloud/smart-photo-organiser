@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="A private, local-first photo organiser.">
+  <title>Smart Photo Organiser</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">S</div><div><strong>Smart Photo Organiser</strong><small>Private photo library</small></div></div>
+    <span class="privacy"><span class="dot"></span> Local-first</span>
+  </header>
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">YOUR PHOTOS, YOUR DEVICES</p>
+      <h1>A calmer way to organise<br class="desktop"> your photo collection.</h1>
+      <p class="intro">A private workspace for browsing, grouping and finding your photos. Your originals stay where you keep them.</p>
+      <div class="actions">
+        <label class="primary-btn" for="photo-picker">Choose photos to preview</label>
+        <input id="photo-picker" type="file" accept="image/*" multiple hidden>
+        <button class="secondary-btn" id="install-help" type="button">Install app</button>
+      </div>
+      <p class="hint" id="status" aria-live="polite">No photos are uploaded. Selected images are previewed in this browser session.</p>
+    </section>
+    <section class="stats" aria-label="Library overview">
+      <article><span class="stat-icon">▦</span><strong id="photo-count">0</strong><small>Selected photos</small></article>
+      <article><span class="stat-icon">◎</span><strong>Not started</strong><small>People recognition</small></article>
+      <article><span class="stat-icon">⌁</span><strong>Device only</strong><small>Storage mode</small></article>
+    </section>
+    <section class="library">
+      <div class="section-heading"><div><p class="eyebrow">LIBRARY PREVIEW</p><h2>Your selected photos</h2></div><button class="text-btn" id="clear-photos" type="button">Clear preview</button></div>
+      <div id="gallery" class="gallery"><div class="empty"><div class="empty-icon">▧</div><strong>Your gallery is ready</strong><span>Choose a few photos to preview them here.</span></div></div>
+    </section>
+    <section class="notice">
+      <strong>Privacy by design</strong>
+      <p>This starter version does not upload selected images, run face recognition, or connect to a server. The secure Mac-to-iPhone Wi-Fi library service will be added in a later stage.</p>
+    </section>
+  </main>
+  <footer>Smart Photo Organiser · Stage 1 foundation</footer>
+  <script src="./app.js"></script>
+</body>
+</html>
